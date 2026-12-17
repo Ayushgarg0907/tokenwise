@@ -65,9 +65,11 @@ export default function Report({ params }: Props) {
         Levers are applied in this order so nothing is counted twice: {LEVER_ORDER.map((k) => LEVER_LABELS[k]).join(" → ")}. Caching and batch
         are priced on the model you would end up on, not the one you replaced.
       </p>
-             <p style={{ color: "var(--muted)", fontSize: "0.85rem" }}>
+
+      <p style={{ color: "var(--muted)", fontSize: "0.85rem" }}>
         Routing means using a cheaper model for simple requests and keeping the expensive one for hard ones.
       </p>
+
       <h2>Line by line</h2>
       {r.lines.map((l, i) => (
         <section className="card" key={i} aria-label={l.line.label}>
@@ -79,12 +81,12 @@ export default function Report({ params }: Props) {
             {getModel(l.line.modelId).name}: {usd(l.current)}/mo → <strong>{usd(l.final)}/mo</strong> (save {usd(l.current - l.final)}).
             {" "}{l.reason}
           </p>
-                    {l.line.task === "codegen" && l.recommendedModelId !== l.line.modelId && (
+          {l.line.task === "codegen" && l.recommendedModelId !== l.line.modelId && (
             <p className="msg" role="note">
               Code generation often loses accuracy on cheaper models. Run your own tests before switching.
             </p>
           )}
-		  <table>
+          <table>
             <caption className="t" style={{ textAlign: "left", color: "var(--muted)", padding: "4px 0" }}>Top options (with caching and batch, before committed discount)</caption>
             <thead><tr><th>Model</th><th>Tier</th><th>Monthly</th><th>Trade-off</th></tr></thead>
             <tbody>
