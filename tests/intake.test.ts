@@ -6,7 +6,7 @@ import type { Line } from "../src/lib/types";
 
 const goodLine = {
   label: "Support bot",
-  modelId: "gpt-5",
+  modelId: "gpt-5.6-sol",
   requestsPerMonth: 40000,
   inputTokens: 2000,
   outputTokens: 300,
@@ -36,7 +36,7 @@ describe("LLM output validation", () => {
     const r = normalizeIntake({ lines: [{ ...goodLine, modelId: "gpt-4-turbo", inferred: [] }] });
     expect(r.ok).toBe(true);
     if (r.ok) {
-      expect(r.lines[0].modelId).toBe("gpt-5");
+      expect(r.lines[0].modelId).toBe("gpt-5.6-terra");
       expect(r.lines[0].inferred).toContain("modelId");
     }
   });
@@ -49,7 +49,7 @@ describe("LLM output validation", () => {
 });
 
 describe("share ids and abuse protection", () => {
-  const line: Line = { label: "A", modelId: "gpt-5", requestsPerMonth: 10, inputTokens: 100, outputTokens: 10, task: "chat", quality: "good_enough", prefixShare: 0.5, batchShare: 0 };
+  const line: Line = { label: "A", modelId: "gpt-5.6-sol", requestsPerMonth: 10, inputTokens: 100, outputTokens: 10, task: "chat", quality: "good_enough", prefixShare: 0.5, batchShare: 0 };
 
   it("round-trips a report id and rejects garbage or unknown models", () => {
     expect(decodeReport(encodeReport([line]))).toEqual([line]);

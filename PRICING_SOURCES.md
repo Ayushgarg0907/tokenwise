@@ -1,42 +1,50 @@
 # Pricing sources
 
-> **ACTION REQUIRED BEFORE SUBMITTING:** The numbers in `src/lib/pricing.ts` were entered from memory (knowledge cutoff June 2026) and have **not** been verified against the live pages below. Open each URL, compare, fix `pricing.ts`, and replace `NOT CHECKED` with the real date you checked. The assignment spot-checks these.
-
-All prices are USD per 1M tokens, list price.
+All prices are USD per 1M tokens, list price. Prices were fetched from the official pages by an AI assistant on 2026-12-17.
+**Before submitting, open each link yourself, compare, and replace "fetched by assistant" with the date you checked.**
 
 ## OpenAI
-- gpt-5: input $1.25 / output $10 — https://openai.com/api/pricing/ — checked NOT CHECKED
-- gpt-5-mini: input $0.25 / output $2 — https://openai.com/api/pricing/ — checked NOT CHECKED
-- gpt-5-nano: input $0.05 / output $0.40 — https://openai.com/api/pricing/ — checked NOT CHECKED
-- Cached input: 10% of input price; Batch: 50% off — https://openai.com/api/pricing/ — checked NOT CHECKED
+Source: https://developers.openai.com/api/docs/pricing (standard tier, under 272K input tokens). Checked: 2026-12-17 (fetched by assistant, confirm yourself).
+- gpt-5.6-sol: input $5.00, cached $0.50, output $30.00
+- gpt-5.6-terra: input $2.00, cached $0.20, output $12.00
+- gpt-5.6-luna: input $0.20, cached $0.02, output $1.20
+- Batch API: about 50% off standard.
+- Note: the page did not list the older GPT-5, GPT-5 mini or GPT-5 nano, so they were removed.
 
 ## Anthropic
-- claude-opus-4-5: input $5 / output $25 — https://www.anthropic.com/pricing — checked NOT CHECKED
-- claude-sonnet-4-5: input $3 / output $15 — https://www.anthropic.com/pricing — checked NOT CHECKED
-- claude-haiku-4-5: input $1 / output $5 — https://www.anthropic.com/pricing — checked NOT CHECKED
-- Prompt caching: write 1.25x input, read 0.1x input; Batch: 50% off — https://docs.claude.com/en/docs/build-with-claude/prompt-caching — checked NOT CHECKED
+Source: https://platform.claude.com/docs/en/about-claude/pricing. Checked: 2026-12-17 (fetched by assistant, confirm yourself).
+- Claude Fable 5.2: input $8, cache write $10, cache hit $0.20, output $40
+- Claude Opus 5.5: input $4, cache write $5, cache hit $0.20, output $20
+- Claude Sonnet 5.5: input $2, cache write $2.50, cache hit $0.10, output $10
+- Claude Haiku 5.5 (prompts up to 100,000 tokens): input $0.10, cache write $0.125, cache hit $0.01, output $0.50. Prompts over 100,000 tokens cost 5x more; the tool uses the lower rate.
+- Batch API: 50% off input and output.
 
 ## Google (Gemini)
-- gemini-2.5-pro: input $1.25 / output $10 (prompts up to 200k tokens) — https://ai.google.dev/gemini-api/docs/pricing — checked NOT CHECKED
-- gemini-2.5-flash: input $0.30 / output $2.50 — https://ai.google.dev/gemini-api/docs/pricing — checked NOT CHECKED
-- gemini-2.5-flash-lite: input $0.10 / output $0.40 — https://ai.google.dev/gemini-api/docs/pricing — checked NOT CHECKED
-- Context caching read ≈ 10% of input; Batch: 50% off — same URL — checked NOT CHECKED
+Source: https://ai.google.dev/gemini-api/docs/pricing (redirects to aistudio.google.com/docs/pricing). Checked: 2026-12-17 (fetched by assistant, confirm yourself).
+- Gemini 4 Carbon: input $4.00, output $20.00, context caching $0.20
+- Gemini 4 Hydrogen: input $1.50, output $7.50, context caching $0.075
+- Gemini 3.5 Flash-Lite: input $0.30, output $2.50, context caching $0.03
+- Gemini 2.5 Flash-Lite: input $0.10, output $0.40, context caching $0.01
+- Batch: 50% off. Separate hourly cache storage fees exist and are not modelled.
+- Not used: Gemini 3.8 Flash and 3.6 Flash, because their prices double on 2027-01-01.
 
 ## Mistral
-- mistral-large: input $2 / output $6 — https://mistral.ai/pricing#api-pricing — checked NOT CHECKED (verify the current Large model and price)
-- mistral-medium: input $0.40 / output $2 — same URL — checked NOT CHECKED
-- mistral-small: input $0.10 / output $0.30 — same URL — checked NOT CHECKED
-- Batch: 50% off; no prompt caching modelled — checked NOT CHECKED
+Source: https://docs.mistral.ai/models/pricing. Checked: 2026-12-17 (fetched by assistant, confirm yourself).
+- Mistral Large 3: input $0.50, output $1.50, cached input $0.05
+- Mistral Medium 3.5: input $1.50, output $7.50, cached input $0.15
+- Mistral Small 4: input $0.15, output $0.60, cached input $0.015
+- The page lists no batch discount, so none is assumed.
 
 ## DeepSeek
-- deepseek-reasoner and deepseek-chat: input (cache miss) $0.28 / output $0.42; cache hit $0.028 — https://api-docs.deepseek.com/quick_start/pricing — checked NOT CHECKED
-- No batch API modelled.
+Source: https://api-docs.deepseek.com/quick_start/pricing. Checked: 2026-12-17 (fetched by assistant, confirm yourself).
+- deepseek-v4-pro (peak): cache hit $0.044, cache miss input $1.32, output $3.96
+- deepseek-flash (peak): cache hit $0.006, cache miss input $0.30, output $1.20
+- Off-peak rates are half. The tool uses the peak rates. No batch API listed.
+- Note: deepseek-chat and deepseek-reasoner are no longer on the page, so they were removed.
 
-## Open-weight on Groq (Llama)
-- llama-4-maverick: input $0.20 / output $0.60 — https://groq.com/pricing — checked NOT CHECKED
-- llama-3.3-70b: input $0.59 / output $0.79 — https://groq.com/pricing — checked NOT CHECKED
-- llama-3.1-8b: input $0.05 / output $0.08 — https://groq.com/pricing — checked NOT CHECKED
-- Batch: 50% off modelled; no prompt caching modelled — checked NOT CHECKED
+## Open-weight on Groq (Llama): NOT VERIFIED
+Source: https://groq.com/pricing. The page had no per-token prices when fetched, so the numbers in `pricing.ts` (Llama 4 Maverick $0.20/$0.60, Llama 3.3 70B $0.59/$0.79, Llama 3.1 8B $0.05/$0.08, batch 50%) are older figures from memory.
+**You must open Groq's pricing in your browser (or the console), update `pricing.ts`, and fix this section.**
 
 ## Meterline (fictional)
-- Committed-use discount: flat 20% off list price — assumption stated in the assignment brief.
+- Committed-use discount: flat 20% off list price (assumption from the assignment brief).

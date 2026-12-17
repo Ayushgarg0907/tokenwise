@@ -6,7 +6,7 @@ import type { Line } from "../src/lib/types";
 
 const base: Line = {
   label: "Test",
-  modelId: "claude-opus-4-5",
+  modelId: "claude-opus-5-5",
   requestsPerMonth: 100_000,
   inputTokens: 3000,
   outputTokens: 500,
@@ -18,9 +18,9 @@ const base: Line = {
 
 describe("cost engine", () => {
   it("computes current monthly cost from per-token prices", () => {
-    const line: Line = { ...base, modelId: "gpt-5", prefixShare: 0, batchShare: 0 };
-    // 100k * (3000*1.25 + 500*10) / 1e6 = 100k * 8750 / 1e6 = 875
-    expect(analyseLine(line).current).toBeCloseTo(875, 6);
+    const line: Line = { ...base, modelId: "gpt-5.6-sol", prefixShare: 0, batchShare: 0 };
+    // 100k * (3000*5 + 500*30) / 1e6 = 100k * 30000 / 1e6 = 3000
+    expect(analyseLine(line).current).toBeCloseTo(3000, 6);
   });
 
   it("lever savings add up exactly to total savings (nothing counted twice)", () => {
@@ -53,7 +53,7 @@ describe("cost engine", () => {
   it("applies batch pricing only to the share that can wait, and not for providers without batch", () => {
     const noBatch = analyseLine({ ...base, batchShare: 0 });
     expect(noBatch.levers.batch).toBe(0);
-    const ds: Line = { ...base, modelId: "deepseek-chat", quality: "cheapest", task: "classification", batchShare: 1 };
+    const ds: Line = { ...base, modelId: "deepseek-flash", quality: "cheapest", task: "classification", batchShare: 1 };
     const r = analyseLine(ds);
     const rec = getModel(r.recommendedModelId);
     if (rec.batchDiscount === 0) expect(r.levers.batch).toBe(0);
@@ -73,7 +73,7 @@ describe("cost engine", () => {
   });
 
   it("reports an honest low verdict for tiny workloads", () => {
-    const tiny = analyse([{ ...base, modelId: "gpt-5-nano", requestsPerMonth: 1000, quality: "cheapest" }]);
+    const tiny = analyse([{ ...base, modelId: "gpt-5.6-luna", requestsPerMonth: 1000, quality: "cheapest" }]);
     expect(tiny.verdict).toBe("low");
     expect(tiny.monthlySavings).toBeLessThan(50);
   });

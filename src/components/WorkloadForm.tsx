@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { MODELS } from "@/lib/pricing";
+import { DEFAULT_MODEL_ID, MODELS, findModel } from "@/lib/pricing";
 import { encodeReport } from "@/lib/share";
 import {
   QUALITY,
@@ -19,7 +19,7 @@ const MAX_CHARS = 1500;
 
 const blank = (): IntakeLine => ({
   label: "Chat assistant",
-  modelId: "gpt-5",
+  modelId: DEFAULT_MODEL_ID,
   requestsPerMonth: 40000,
   inputTokens: 2000,
   outputTokens: 400,
@@ -45,7 +45,10 @@ export default function WorkloadForm() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved) as { lines?: IntakeLine[]; text?: string };
-        if (Array.isArray(parsed.lines) && parsed.lines.length > 0) setLines(parsed.lines);
+        if (Array.isArray(parsed.lines) && parsed.lines.length > 0) {
+          // Saved forms may hold model ids from older price lists: swap them for the default.
+          setLines(parsed.lines.map((l) => (findModel(l.modelId) ? l : { ...l, modelId: DEFAULT_MODEL_ID })));
+        }
         if (typeof parsed.text === "string") setText(parsed.text);
       }
     } catch {
