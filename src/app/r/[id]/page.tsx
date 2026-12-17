@@ -77,7 +77,12 @@ export default function Report({ params }: Props) {
             {getModel(l.line.modelId).name}: {usd(l.current)}/mo → <strong>{usd(l.final)}/mo</strong> (save {usd(l.current - l.final)}).
             {" "}{l.reason}
           </p>
-          <table>
+                    {l.line.task === "codegen" && l.recommendedModelId !== l.line.modelId && (
+            <p className="msg" role="note">
+              Code generation often loses accuracy on cheaper models. Run your own tests before switching.
+            </p>
+          )}
+		  <table>
             <caption className="t" style={{ textAlign: "left", color: "var(--muted)", padding: "4px 0" }}>Top options (with caching and batch, before committed discount)</caption>
             <thead><tr><th>Model</th><th>Tier</th><th>Monthly</th><th>Trade-off</th></tr></thead>
             <tbody>
