@@ -65,7 +65,9 @@ export default function Report({ params }: Props) {
         Levers are applied in this order so nothing is counted twice: {LEVER_ORDER.map((k) => LEVER_LABELS[k]).join(" → ")}. Caching and batch
         are priced on the model you would end up on, not the one you replaced.
       </p>
-
+             <p style={{ color: "var(--muted)", fontSize: "0.85rem" }}>
+        Routing means using a cheaper model for simple requests and keeping the expensive one for hard ones.
+      </p>
       <h2>Line by line</h2>
       {r.lines.map((l, i) => (
         <section className="card" key={i} aria-label={l.line.label}>
