@@ -18,7 +18,7 @@ He recently tried GPT-5 but was not satisfied with its coding performance becaus
 
 **Most surprising thing:** Despite using AI for about 70% of his coding, he has no visibility into the company's actual AI spending.
 
-**What it changed in my product:** I added a warning to code-generation recommendations: cheaper models can lose accuracy, so users should test before switching. (commit: "feat: act on customer feedback with codegen warning, routing note and API-only scope")
+ **What it changed in my product:** I added a warning to code-generation recommendations: cheaper models can lose accuracy, so users should test before switching. (commit: "feat: add quality warning for codegen recommendations")
 
 ---
 
@@ -40,8 +40,7 @@ He mentioned that the company provides AI subscriptions and pays for the usage, 
 
 **Most surprising thing:** He estimated that company AI expenses can sometimes be comparable to or higher than employee salary costs, even though nobody on his team can see the number.
 
-**What it changed in my product:** I explained the routing lever in plain words on the results page: use a cheaper model for simple requests and keep the expensive one for hard ones. (commit: "feat: act on customer feedback with codegen warning, routing note and API-only scope")
-
+**What it changed in my product:** I explained the routing lever in plain words on the results page: use a cheaper model for simple requests and keep the expensive one for hard ones. (commit: "feat: explain routing in plain words on results page")
 ---
 
 ## Conversation 3: S., freelance developer
@@ -63,9 +62,7 @@ I also asked who pays the API costs when he builds client projects. He said he p
 - He pays the API expenses for his client projects himself.
 
 **Most surprising thing:** He personally pays for both his AI subscription and the API usage in client projects because he believes the productivity gain justifies the expense.
-
-**What it changed in my product:** I added a line on the home page saying the tool compares API pricing and does not cover chat subscriptions such as Claude Pro. (commit: "feat: act on customer feedback with codegen warning, routing note and API-only scope")
-
+**What it changed in my product:** I added a line on the home page saying the tool compares API pricing and does not cover chat subscriptions such as Claude Pro. (commit: "feat: clarify API-only scope on home page")
 ---
 
 ## Ideas from these conversations that I have not built
