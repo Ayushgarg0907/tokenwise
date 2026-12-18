@@ -12,3 +12,6 @@ create table if not exists leads (
 
 -- Only the server (service role key) writes here. Block all public access.
 alter table leads enable row level security;
+
+-- Allow the server-side key to read and write leads
+grant select, insert on public.leads to service_role;
