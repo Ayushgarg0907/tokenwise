@@ -2,12 +2,27 @@
 
 Tokenwise is a free web app for engineers and founders who pay for LLM APIs. Describe your workload in plain English or fill in a form, and get an instant cost breakdown, cheaper model options, the pricing levers you are missing (caching, batch, routing) and your potential monthly and annual savings. Every report gets a shareable public URL with a social preview image.
 
-**Live demo:** _add your deployed URL here_  
+**Live demo:** https://tokenwise-drab.vercel.app  
 **Demo video:** _add link here_
 
 ## Screenshots
 
-_Add 3+ screenshots here (home form, results page, shared link preview)._
+| Plain-English intake (guessed fields are marked "inferred") | Results page |
+|---|---|
+| ![Intake](docs/screenshots/intake.png) | ![Report](docs/screenshots/report.png) |
+
+| Share image (Open Graph) | Lighthouse (mobile) |
+|---|---|
+| ![Share image](docs/screenshots/share-image.png) | ![Lighthouse home](docs/screenshots/lighthouse-home.png) |
+
+CI is green on every push: ![CI](docs/screenshots/ci-green.png)
+
+### Lighthouse, mobile (run on the live site, 18 Dec 2026)
+
+| Page | Performance | Accessibility | Best Practices |
+|---|---|---|---|
+| Home | 100 | 100 | 96 |
+| Report | 100 | 96 | 96 |
 
 ## Quick start
 
@@ -39,6 +54,13 @@ Without any keys the app still works: the manual form and the cost engine need n
 2. Add the environment variables above in Project Settings.
 3. In the Supabase SQL editor, run `supabase/schema.sql`.
 4. Set a spend limit on your Anthropic key in the Anthropic console as a second safety net.
+
+## Known limitations
+
+- **Confirmation email only reaches the account owner.** Resend's free tier without a verified domain delivers only to the address that owns the Resend account. Other leads are still saved in the database and the form still confirms. Verifying a domain removes this limit; only `RESEND_FROM` changes.
+- **Rate limit and daily spend cap are per server instance** (in memory), see Decisions.
+- **Prices are list prices** checked against public pricing pages on the dates in `PRICING_SOURCES.md`. Groq rows are not yet verified.
+- **Chat subscriptions** (Claude Pro, ChatGPT Plus) are out of scope: the tool compares API pricing.
 
 ## Decisions
 
