@@ -46,13 +46,17 @@ export async function POST(req: NextRequest) {
       monthly_savings: Math.round(report.monthlySavings),
     }),
   });
-  if (!insert.ok) return NextResponse.json({ ok: false, message: "Could not save. Please try again." }, { status: 502 });
+  if (!insert.ok) {
+    // Log Supabase's status and error text (never the key) so the cause shows in the server terminal.
+    console.error("lead: Supabase insert failed", insert.status, (await insert.text()).slice(0, 300));
+    return NextResponse.json({ ok: false, message: "Could not save. Please try again." }, { status: 502 });
+  }
 
   // Email is best-effort: a failed email must not lose the lead.
   const resend = process.env.RESEND_API_KEY;
   if (resend) {
     const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-    await fetch("https://api.resend.com/emails", {
+    const mail = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${resend}`, "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -61,7 +65,8 @@ export async function POST(req: NextRequest) {
         subject: b.kind === "alerts" ? "You're on the price-drop list" : "Your LLM cost report",
         html: `<p>Here is your report: <a href="${site}/r/${b.reportId}">${site}/r/${b.reportId}</a></p>`,
       }),
-    }).catch(() => undefined);
+    }).catch(() => null);
+    if (!mail || !mail.ok) console.error("lead: Resend failed", mail?.status, mail ? (await mail.text()).slice(0, 300) : "network error");
   }
   return NextResponse.json({ ok: true });
 }
