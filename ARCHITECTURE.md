@@ -7,7 +7,7 @@ flowchart LR
   U[Visitor] --> F[Home page: WorkloadForm]
   F -- plain English --> I[/api/intake/]
   I --> RL{Rate limit + length + daily cap}
-  RL -- ok --> L[(LLM: Claude Haiku)]
+  RL -- ok --> L[(LLM: Gemini free tier or Claude)]
   L --> V[Zod validation]
   V -- valid --> F
   V -- invalid / timeout / cap hit --> M[Manual form fallback]

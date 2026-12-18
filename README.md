@@ -26,7 +26,8 @@ Without any keys the app still works: the manual form and the cost engine need n
 | Variable | Purpose |
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | Public URL, used for share links and Open Graph tags |
-| `ANTHROPIC_API_KEY` | Server-only key for the plain-English intake |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Server-only free-tier key for the plain-English intake (used first if set) |
+| `ANTHROPIC_API_KEY` | Optional paid alternative for the intake |
 | `INTAKE_MODEL` | Intake model (default `claude-haiku-4-5`) |
 | `DAILY_LLM_CAP_USD` | Hard daily cap enforced in code (default 2) |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` | Lead storage (run `supabase/schema.sql` once) |

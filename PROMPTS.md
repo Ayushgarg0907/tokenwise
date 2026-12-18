@@ -2,7 +2,7 @@
 
 ## Intake prompt
 
-The exact system prompt lives in `src/lib/intakePrompt.ts` (generated from the model list so ids never drift). Call settings: model `claude-haiku-4-5` (env `INTAKE_MODEL`), `temperature` 0, `max_tokens` 1200, 12 second timeout. The user text is wrapped in `<workload_description>` tags and sent as the user message.
+The exact system prompt lives in `src/lib/intakePrompt.ts` (generated from the model list so ids never drift). Call settings: Gemini (`GEMINI_MODEL`, default `gemini-2.5-flash-lite`, free tier) or Claude (`INTAKE_MODEL`, default `claude-haiku-4-5`), `temperature` 0, `max_tokens` 1200, 12 second timeout. The user text is wrapped in `<workload_description>` tags and sent as the user message.
 
 ### Output schema
 
