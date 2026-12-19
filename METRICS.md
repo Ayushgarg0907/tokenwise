@@ -1,30 +1,23 @@
 # Metrics
 
-This product is a free tool whose job is to produce honest reports and a small number of qualified leads. Daily active users is the wrong measure. People should use it once, get an answer and leave. Counting repeat visits would reward the wrong thing.
+Most people will use this tool once or twice a year, when a bill surprises them. Daily active users would measure the wrong thing: a good visit is short and ends with an answer.
 
-## North star
+## North Star
 
-**Qualified leads per 100 reports.** A qualified lead is an email left on a report that shows more than $1,000 a month in savings. It measures whether the tool finds real savings and whether people trust it enough to leave an email.
+**Qualified leads per week.** A qualified lead is an email left on a report that shows more than $1,000 a month in savings. It is the one event that means the tool found real savings and the user trusted it enough to share an email, which is what Meterline pays for.
 
-## Supporting metrics
+## Three input metrics that drive it
 
-1. **Report completion rate**: visitors who see a results page, divided by visitors who open the home page. Low means the form is too hard.
-2. **Intake success rate**: plain-English requests that return a usable form, divided by all requests. Falling back to the manual form is a failure to track.
-3. **Inferred-field edit rate**: how often people change a field marked "inferred". High means the guesses are poor.
-4. **Email capture rate**: leads divided by reports.
-5. **Share rate**: report links opened by someone other than the creator. This is the free growth loop.
-6. **"Already efficient" share**: reports under $50 a month in savings. If it is very high, the tool is not finding useful savings, or the audience is wrong.
-7. **LLM cost per report** against the daily cap.
+1. **Report completion rate**: visitors who reach a results page, divided by visitors who land on the home page. If this is low, the form or the AI intake is too hard.
+2. **Qualified report rate**: reports showing more than $1,000 a month in savings, divided by all reports. This tells me whether the audience is right. If most reports say "already efficient", I am reaching the wrong people.
+3. **Capture rate on qualified reports**: emails left, divided by qualified reports. This tells me whether the results page and the Meterline offer earn trust.
 
-## What is measured today
+A fourth number I also watch, because it is the growth loop: **opens of shared links by someone other than the creator**.
 
-Only the `leads` table is recorded (email, optional company, role, spend band, report id, and monthly savings). That already gives metrics 4 and the north star. The others need counters that do not exist yet. Adding them is the next step, and they must not store personal data.
+## What I would instrument first
 
-## Guardrails
+Only the `leads` table exists today, which gives the North Star and metric 3. Next I would add four anonymous counters with no personal data: `report_created`, `intake_failed_fallback`, `email_submitted` and `shared_link_opened`. That is a few lines of code and gives all the input metrics.
 
-- Never optimise capture at the cost of honesty. The under-$50 verdict stays honest even though it produces no lead.
-- If cost per report rises, the daily cap protects the budget before any metric does.
+## What number would make me change direction
 
-## Review rhythm
-
-Weekly, read the north star and the "already efficient" share together. A rising north star with a falling "already efficient" share would suggest the estimates are drifting upward, which is a reason to re-check `PRICING_SOURCES.md`.
+After the first 500 reports, if **fewer than 5% are qualified**, the tool is reaching people with small bills and I change the audience, the GTM channels and the message, not the product. If **capture on qualified reports is under 10%**, the offer or the page is wrong and I rewrite the results page before spending more on traffic. If **more than 60% of reports say "already efficient"**, I treat that as a sign the estimates are too cautious or the audience too small, and I check the assumptions in `PRICING_SOURCES.md` and the engine.
