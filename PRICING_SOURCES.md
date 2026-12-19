@@ -42,9 +42,10 @@ Source: https://api-docs.deepseek.com/quick_start/pricing. Checked: 2026-12-17 (
 - Off-peak rates are half. The tool uses the peak rates. No batch API listed.
 - Note: deepseek-chat and deepseek-reasoner are no longer on the page, so they were removed.
 
-## Open-weight on Groq (Llama): NOT VERIFIED
-Source: https://groq.com/pricing. The page had no per-token prices when fetched, so the numbers in `pricing.ts` (Llama 4 Maverick $0.20/$0.60, Llama 3.3 70B $0.59/$0.79, Llama 3.1 8B $0.05/$0.08, batch 50%) are older figures from memory.
-**You must open Groq's pricing in your browser (or the console), update `pricing.ts`, and fix this section.**
+## Open-weight on Groq (Llama 4 Maverick)
+Source: Groq's own launch post, https://groq.com/llama-4-now-live-on-groq-build-fast-at-the-lowest-cost-without-compromise/ (fetched 19 Dec 2026). It states Llama 4 Maverick at $0.50 per 1M input tokens and $0.77 per 1M output tokens. The post shows no date.
+Limits of this check: Groq's pricing page (groq.com/pricing) showed no per-token prices when fetched, so this is a launch-post price and may have changed. No batch discount is stated, so none is assumed (`batchDiscount: 0`). **Re-check in the Groq console before relying on it.**
+Llama 3.3 70B and Llama 3.1 8B were removed on 19 Dec 2026 because no official price could be found for them.
 
 ## Meterline (fictional)
 - Committed-use discount: flat 20% off list price (assumption from the assignment brief).

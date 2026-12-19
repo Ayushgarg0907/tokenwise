@@ -17,8 +17,6 @@ const MIN_TIER: Record<Task, Record<Quality, Tier>> = {
 const OVERRIDES: Record<string, Partial<Record<Task, Tier>>> = {
   "claude-sonnet-5-5": { codegen: 3, agentic: 3 },
   "claude-haiku-5-5": { chat: 2, summarisation: 2, rag: 2, classification: 2 },
-  "llama-3.1-8b": { codegen: 1, agentic: 1 },
-  "llama-3.3-70b": { agentic: 1 },
   "llama-4-maverick": { agentic: 1 },
   "mistral-small-4": { agentic: 1, codegen: 1 },
 };

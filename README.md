@@ -59,7 +59,7 @@ Without any keys the app still works: the manual form and the cost engine need n
 
 - **Confirmation email only reaches the account owner.** Resend's free tier without a verified domain delivers only to the address that owns the Resend account. Other leads are still saved in the database and the form still confirms. Verifying a domain removes this limit; only `RESEND_FROM` changes.
 - **Rate limit and daily spend cap are per server instance** (in memory), see Decisions.
-- **Prices are list prices** checked against public pricing pages on the dates in `PRICING_SOURCES.md`. Groq rows are not yet verified.
+- **Prices are list prices** checked against public pricing pages on the dates in `PRICING_SOURCES.md`. The only Groq row (Llama 4 Maverick) uses the price from Groq's launch post, because its pricing page showed no prices; re-check it in the Groq console.
 - **Chat subscriptions** (Claude Pro, ChatGPT Plus) are out of scope: the tool compares API pricing.
 
 ## Decisions

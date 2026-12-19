@@ -19,13 +19,13 @@ export interface Model {
 }
 
 // Prices checked against the official pages on 2026-12-17 (see PRICING_SOURCES.md).
-// Groq / Llama rows are NOT verified: the Groq pricing page had no prices when fetched. Check them by hand.
+// Groq: only Llama 4 Maverick is listed. Its price comes from Groq's own launch post (see PRICING_SOURCES.md). Groq's pricing page had no per-token prices when fetched, so re-check it by hand.
 const OPENAI = "https://developers.openai.com/api/docs/pricing";
 const ANTHROPIC = "https://platform.claude.com/docs/en/about-claude/pricing";
 const GOOGLE = "https://ai.google.dev/gemini-api/docs/pricing";
 const MISTRAL = "https://docs.mistral.ai/models/pricing";
 const DEEPSEEK = "https://api-docs.deepseek.com/quick_start/pricing";
-const GROQ = "https://groq.com/pricing";
+const GROQ = "https://groq.com/llama-4-now-live-on-groq-build-fast-at-the-lowest-cost-without-compromise/";
 
 export const MODELS: Model[] = [
   { id: "gpt-5.6-sol", provider: "OpenAI", name: "GPT-5.6 Sol", tier: 3, inPrice: 5, outPrice: 30, cacheRead: 0.5, cacheWrite: null, batchDiscount: 0.5, sourceUrl: OPENAI },
@@ -52,10 +52,8 @@ export const MODELS: Model[] = [
   { id: "deepseek-v4-pro", provider: "DeepSeek", name: "DeepSeek V4 Pro", tier: 3, inPrice: 1.32, outPrice: 3.96, cacheRead: 0.044, cacheWrite: null, batchDiscount: 0, sourceUrl: DEEPSEEK },
   { id: "deepseek-flash", provider: "DeepSeek", name: "DeepSeek V4.1 Flash", tier: 2, inPrice: 0.3, outPrice: 1.2, cacheRead: 0.006, cacheWrite: null, batchDiscount: 0, sourceUrl: DEEPSEEK },
 
-  // UNVERIFIED: Groq's pricing page had no per-token prices when fetched. Replace with the live numbers.
-  { id: "llama-4-maverick", provider: "Groq (Llama)", name: "Llama 4 Maverick (Groq)", tier: 2, inPrice: 0.2, outPrice: 0.6, cacheRead: null, cacheWrite: null, batchDiscount: 0.5, sourceUrl: GROQ },
-  { id: "llama-3.3-70b", provider: "Groq (Llama)", name: "Llama 3.3 70B (Groq)", tier: 2, inPrice: 0.59, outPrice: 0.79, cacheRead: null, cacheWrite: null, batchDiscount: 0.5, sourceUrl: GROQ },
-  { id: "llama-3.1-8b", provider: "Groq (Llama)", name: "Llama 3.1 8B (Groq)", tier: 1, inPrice: 0.05, outPrice: 0.08, cacheRead: null, cacheWrite: null, batchDiscount: 0.5, sourceUrl: GROQ },
+  // Source: Groq launch post ($0.50 in / $0.77 out per 1M tokens). No batch discount is listed there, so none is assumed.
+  { id: "llama-4-maverick", provider: "Groq (Llama)", name: "Llama 4 Maverick (Groq)", tier: 2, inPrice: 0.5, outPrice: 0.77, cacheRead: null, cacheWrite: null, batchDiscount: 0, sourceUrl: GROQ },
 ];
 
 export const DEFAULT_MODEL_ID = "gpt-5.6-terra";

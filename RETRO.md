@@ -22,14 +22,11 @@ What I did myself:
 
 What I understand well, and what I am still unsure about:
 
-- I understand the basic idea of the cost engine: it applies savings in a fixed order (cheaper model, routing, caching, batch, committed discount) so the same saving is never counted twice.
-- I understand why the report link holds the workload and not my database: it keeps email and company out of the public page.
-- I understand why the AI is used only for the intake and not for the money math: the numbers have to be repeatable.
-- I am less sure about the finer details, such as how the tiers table decides which cheaper models count as "good enough" for a task, and how the in-memory rate limit would behave on several servers.
+- [FILL IN honestly. For example: I understand how the cost levers are applied in order so savings are not double counted. I am less sure about X.]
 
 **Where the assistant could not be trusted without checking:**
 
-- Model names and prices. The first version used prices from the assistant's memory, and several models no longer existed. I had them rewritten from the providers' official pricing pages on 17 Dec 2026. Those pages were read by the assistant, so I should re-check them myself. The Groq prices were not verified and are marked as such.
+- Model names and prices. The first version used prices from the assistant's memory, and several models no longer existed. I had them rewritten from the providers' official pricing pages on 17 Dec 2026. Those pages were read by the assistant, so I should re-check them myself. Groq's pricing page showed no prices, so I kept one Groq model (Llama 4 Maverick) with the price from Groq's own launch post, removed the two I could not source, and noted that it needs a re-check.
 - Interview content. The assistant refused to invent customer conversations or quotes. The notes in `CUSTOMER_CONVERSATIONS.md` are from my real conversations and are paraphrased where I did not get exact words.
 
 ## What went wrong
@@ -42,7 +39,7 @@ What I understand well, and what I am still unsure about:
 6. **Secrets appeared in screenshots I shared.** I rotated the Resend, Supabase and Anthropic keys and deleted the old ones. Lesson: never screenshot `.env.local`.
 7. **A stray notes file with a real person's name was committed** to the public repo. I removed it and rewrote the git history to remove it from old commits too.
 8. **Confirmation emails reach only my own address.** Resend's free tier without a verified domain only delivers to the account owner. Other leads are saved and the form still confirms. This is written under Known limitations in the README. I did not buy a domain.
-9. I lost time on setup problems on Windows (wrong folder in PowerShell, a file saved with the wrong extension, a few typos in commands). Each one was small, but together they cost hours on day one and two.
+9. I lost time on setup problems on Windows (wrong folder in PowerShell, a file saved with the wrong extension, a few typos in commands). Each one was small, but together they cost hours on the first days.
 
 ## What I would do differently
 
@@ -52,6 +49,7 @@ What I understand well, and what I am still unsure about:
 - Verify an email domain early so the whole lead flow can be tested with any address.
 
 ## What I learned
+
 - A tool that says "you are already fine" is more believable than one that always finds savings.
 - Real errors beat guessing: the lead bug was fixed in minutes once I logged the real error message.
 - Deploying early finds bugs that local testing hides, such as the share image problem.
@@ -69,4 +67,4 @@ Tests I ran against the live plain-English intake (more in `PROMPTS.md`):
 
 ## Time
 
- Total:  9 hours across 6 days (see BUILD_LOG.md for each day).
+[FILL IN: total hours across all days, matching BUILD_LOG.md.]
