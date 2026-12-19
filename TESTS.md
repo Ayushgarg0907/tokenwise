@@ -16,16 +16,17 @@ Run everything: `npm test` (Vitest). CI also runs `npm run lint` and `npm run ty
 | reports an honest low verdict for tiny workloads | Under $50/month is flagged "low" |
 | flags large savings for the Meterline offer | Over $1,000/month is flagged, annual = monthly x 12 |
 
-## tests/intake.test.ts (LLM validation and abuse protection, 7 tests)
+## tests/intake.test.ts (LLM validation and abuse protection, 8 tests)
 
 | Test | What it covers |
 |---|---|
 | accepts valid intake JSON and keeps the inferred markers | Happy path validation |
 | rejects invalid data so the UI falls back to the manual form | Negative numbers, bad enums, out-of-range shares, empty lines, non-objects |
 | replaces unknown model ids with a default and marks them inferred | Legacy model names from the LLM |
+| marks the model as inferred in code when the user never named it | A guessed model is flagged by our code, not left to the LLM; a model the user named is not flagged |
 | extracts JSON even when the model wraps it in prose or code fences | Parsing robustness |
 | round-trips a report id and rejects garbage or unknown models | Share URL encoding and decoding |
 | rate limits per key within the window | Per-IP limiter |
 | stops spending once the daily cap is reached | Daily spend cap and next-day reset |
 
-Total: 16 automated tests.
+Total: 17 automated tests.

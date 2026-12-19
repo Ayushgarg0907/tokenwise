@@ -30,7 +30,7 @@ CI is green on every push: ![CI](docs/screenshots/ci-green.png)
 npm install
 cp .env.example .env.local   # fill in what you have; the app works with none of it
 npm run dev                  # http://localhost:3000
-npm test                     # 16 tests
+npm test                     # 17 tests
 npm run lint && npm run typecheck
 ```
 

@@ -14,7 +14,7 @@ const fallback = (message: string, status = 200) => NextResponse.json({ ok: fals
 /** Ask the LLM to turn the description into JSON text. Returns null if the provider rejected the call. */
 async function askModel(provider: "gemini" | "anthropic", text: string, signal: AbortSignal): Promise<string | null> {
   if (provider === "gemini") {
-    const model = process.env.GEMINI_MODEL ?? "gemini-2.5-flash-lite";
+    const model = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: "POST",
       headers: { "x-goog-api-key": process.env.GEMINI_API_KEY ?? "", "content-type": "application/json" },
@@ -95,7 +95,7 @@ export async function POST(req: NextRequest) {
   try {
     const reply = await askModel(provider, text, controller.signal);
     if (reply === null) return fallback("The AI service is unavailable. Please fill in the form manually.");
-    return NextResponse.json(normalizeIntake(extractJson(reply)));
+    return NextResponse.json(normalizeIntake(extractJson(reply), text));
   } catch {
     return fallback("The AI took too long or returned something unusable. Please fill in the form manually.");
   } finally {

@@ -41,6 +41,14 @@ describe("LLM output validation", () => {
     }
   });
 
+  it("marks the model as inferred in code when the user never named it", () => {
+    const line = { ...goodLine, modelId: "gpt-5.6-terra", inferred: [] };
+    const guessed = normalizeIntake({ lines: [line] }, "support bot on GPT-4, 20k chats a month");
+    expect(guessed.ok && guessed.lines[0].inferred).toContain("modelId");
+    const stated = normalizeIntake({ lines: [line] }, "support bot on GPT-5.6 Terra, 20k chats a month");
+    expect(stated.ok && stated.lines[0].inferred).not.toContain("modelId");
+  });
+
   it("extracts JSON even when the model wraps it in prose or code fences", () => {
     const wrapped = "Sure!\n```json\n" + JSON.stringify({ lines: [goodLine] }) + "\n```";
     expect(normalizeIntake(extractJson(wrapped)).ok).toBe(true);
