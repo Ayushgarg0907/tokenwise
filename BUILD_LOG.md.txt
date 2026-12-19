@@ -20,3 +20,24 @@
 **Learned:** Paraphrased notes are not direct quotes, and the commit names written in documents must match the real git history. Quality and trust matter to users as much as price.
 **Stuck on:** Getting direct quotes from friends; my notes were paraphrases.
 **Tomorrow:** Verify all prices against official pages, get API keys, test the AI intake.
+
+
+## Day 4 – 2026-12-18
+Hours: 2
+- Switched the plain-English intake to Gemini's free tier because the Anthropic account had no credit.
+- Lead saving failed with a Supabase "permission denied" error. I added logging, found the cause, granted access to the service role, and added the grant to supabase/schema.sql.
+- Deployed to Vercel: https://tokenwise-drab.vercel.app
+- Tested the live site: intake, report, saving an email and the confirmation email.
+- The share image text wrapped and overlapped on "Already efficient". Fixed so long headlines stay on one line.
+- Rotated the Resend, Supabase and Anthropic keys after they showed up in a screenshot, and deleted the old ones.
+- Lighthouse (mobile): home 100 / 100 / 96, report 100 / 96 / 96 (performance / accessibility / best practices).
+- Added the live URL, screenshots and a "known limitations" section to the README.
+- Removed a stray notes file from the repo, including its history, so a private person's name is not public.
+
+## Day 5 – 2026-12-19
+Hours: 1.5
+- Added a labelled mock social proof section and a five-question FAQ to the home page, including "Is my data stored?" and "How accurate is this?".
+- Re-ran Lighthouse on the mobile home page: 100 / 100 / 96 (performance / accessibility / best practices).
+- Found that the Groq pricing page had no prices. Used Groq's own launch post for Llama 4 Maverick ($0.50 / $0.77), and removed two Llama models I could not source.
+- Filled in RETRO.md and wrote the landing copy, unit economics, metrics and GTM documents.
+- Asked my friends for their own words for the customer conversation notes.

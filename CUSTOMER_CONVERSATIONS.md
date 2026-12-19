@@ -19,8 +19,8 @@ He recently tried GPT-5 but was not satisfied with its coding performance becaus
 **Most surprising thing:** Despite using AI for about 70% of his coding, he has no visibility into the company's actual AI spending.
 
  **What it changed in my product:** I added a warning to code-generation recommendations: cheaper models can lose accuracy, so users should test before switching. (commit: "feat: add quality warning for codegen recommendations")
-
----
+- "I choose the LLM based on the complexity of the task, response accuracy, speed, and how well it integrates with my backend systems."
+- "My biggest concern about cost is the expense of API usage at scale, especially when applications handle a large number of requests."
 
 ## Conversation 2: C., software developer
 
@@ -41,7 +41,8 @@ He mentioned that the company provides AI subscriptions and pays for the usage, 
 **Most surprising thing:** He estimated that company AI expenses can sometimes be comparable to or higher than employee salary costs, even though nobody on his team can see the number.
 
 **What it changed in my product:** I explained the routing lever in plain words on the results page: use a cheaper model for simple requests and keep the expensive one for hard ones. (commit: "feat: explain routing in plain words on results page")
----
+- "I select a model by comparing its performance, coding capabilities, reliability, and response time for the specific task."
+- "What bothers me most about the cost is paying for premium models when simpler and cheaper models can sometimes deliver similar results."
 
 ## Conversation 3: S., freelance developer
 
@@ -71,3 +72,5 @@ These are possible next steps. None of them is in the product today.
 
 - A model reliability comparison for coding tasks (from A.). It would need trustworthy benchmark data first.
 - A freelancer view that adds subscription and per-project API costs together (from S.).
+- "I usually choose an LLM based on the project requirements, output quality, and available budget."
+- "My biggest concern is the unpredictable cost of API usage, as frequent requests can quickly increase expenses, especially when working on projects with limited budgets."
