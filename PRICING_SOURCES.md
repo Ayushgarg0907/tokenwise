@@ -2,7 +2,7 @@
 
 All prices are USD per 1M tokens, list price. Format: model, price, official URL, date checked.
 
-**How these were checked:** each official page was fetched and read by an AI assistant on the date shown. The owner has to open the links and spot-check them. Spot-check done by me on [DATE], for [which models]. Fill this line in before submitting. (OpenAI was already checked on 2026-12-20 and found changed; see the OpenAI section.)
+**How these were checked:** each official page was fetched and read by an AI assistant on the date shown. The owner has to open the links and spot-check them. Spot-check done by me on 2026-12-20: OpenAI (found changed, so the models and tests were rewritten), Gemini 4 Carbon ($4 / $20, cache $0.20, matched) and Gemini 4 Hydrogen ($1.50 / $7.50, cache $0.075, matched).
 
 ## OpenAI
 - gpt-6.3-astra: input $8.00 / output $40.00 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-20
