@@ -1,70 +1,60 @@
 # Customer Conversations
 
+Three real conversations with people who use LLMs in their work. Initials only. The quotes are copied exactly, without edits, from the messages each person sent me after the call.
+
 ## Conversation 1: A., backend developer
 
 **Who:** A., backend developer, larger company
-**Monthly LLM spend:** Unknown (company-provided subscription; employer pays for usage)
+**Monthly LLM spend:** Unknown. His employer pays for the AI subscription, so he cannot see the bill.
 **Date and length:** 16 December 2026, 15-minute phone call
 
-I spoke with A., a backend developer, who said AI plays a major role in his daily development work. Approximately 70% of his code is written with AI assistance. His company provides the AI subscription and manages the expenses, so he does not know the exact monthly spending or API bill.
+A. said about 70% of his code is written with AI help. He recently tried GPT-5 but found it made frequent coding errors, so he prefers Claude. He uses the tools his company provides and does not choose or pay for them himself, so he has no idea what they cost. For him, accuracy and reliability matter more than price when picking a model.
 
-He recently tried GPT-5 but was not satisfied with its coding performance because it generated frequent errors. He therefore prefers Claude for his development work. He also explained that developers generally use the AI tools provided by their company rather than independently choosing and paying for different subscriptions. His experience shows that coding accuracy and reliability matter when developers choose an AI model, not only price.
+**Quotes:**
 
-**What he told me (paraphrased, confirmed by him; not word-for-word):**
+> "I choose the LLM based on the complexity of the task, response accuracy, speed, and how well it integrates with my backend systems."
+>
+> "My biggest concern about cost is the expense of API usage at scale, especially when applications handle a large number of requests."
 
-- He uses AI for around 70% of his coding work.
-- GPT-5 gave him frequent coding errors.
-- His company provides the subscription, so he does not know the monthly spending.
+**Most surprising thing:** Although he uses AI for about 70% of his coding, he has no visibility into the company's actual AI spending.
 
-**Most surprising thing:** Despite using AI for about 70% of his coding, he has no visibility into the company's actual AI spending.
-
- **What it changed in my product:** I added a warning to code-generation recommendations: cheaper models can lose accuracy, so users should test before switching. (commit: "feat: add quality warning for codegen recommendations")
-- "I choose the LLM based on the complexity of the task, response accuracy, speed, and how well it integrates with my backend systems."
-- "My biggest concern about cost is the expense of API usage at scale, especially when applications handle a large number of requests."
+**What it changed in my product:** I added a warning to code-generation recommendations: cheaper models can lose accuracy, so users should test before switching. (commit: "feat: add quality warning for codegen recommendations")
 
 ## Conversation 2: C., software developer
 
 **Who:** C., software developer, larger company
-**Monthly LLM spend:** Unknown (company-funded AI usage)
+**Monthly LLM spend:** Unknown. The company funds the AI usage.
 **Date and length:** 16 December 2026, 12-minute phone call
 
-I spoke with C., a software developer, who explained that his team selects AI models according to the requirements of each task. They do not depend on a single model for every development activity. Instead, they choose different AI tools based on what a particular task needs.
+C. said his team picks AI models by what each task needs and does not use one model for everything. The company pays for the AI subscriptions, so he does not know the monthly cost. His own estimate is that AI costs can sometimes be as high as employee salaries, or higher. Because of this his team tries to match tools to tasks instead of using expensive models for everything.
 
-He mentioned that the company provides AI subscriptions and pays for the usage, so he does not know the exact monthly expenses. However, he said AI costs can become very high. By his own estimate, these expenses can sometimes be comparable to employee salaries or even higher. Because of this, his team tries to match tools to tasks rather than using expensive models for everything.
+**Quotes:**
 
-**What he told me (paraphrased, confirmed by him; not word-for-word):**
+> "I select a model by comparing its performance, coding capabilities, reliability, and response time for the specific task."
+>
+> "What bothers me most about the cost is paying for premium models when simpler and cheaper models can sometimes deliver similar results."
 
-- His team selects AI models according to the requirements of each task.
-- He does not know the exact monthly cost because the company pays for it.
-- In his estimate, AI expenses can sometimes be as high as employee salaries or more.
-
-**Most surprising thing:** He estimated that company AI expenses can sometimes be comparable to or higher than employee salary costs, even though nobody on his team can see the number.
+**Most surprising thing:** He estimated that company AI expenses can sometimes be comparable to or higher than salary costs, even though nobody on his team can see the number.
 
 **What it changed in my product:** I explained the routing lever in plain words on the results page: use a cheaper model for simple requests and keep the expensive one for hard ones. (commit: "feat: explain routing in plain words on results page")
-- "I select a model by comparing its performance, coding capabilities, reliability, and response time for the specific task."
-- "What bothers me most about the cost is paying for premium models when simpler and cheaper models can sometimes deliver similar results."
 
 ## Conversation 3: S., freelance developer
 
-**Who:** S., freelance developer, solo / independent
-**Monthly LLM spend:** Approximately ₹2,400–₹2,500 for a Claude subscription in each month he has a project, plus project-dependent API costs (amount not recorded). All self-funded.
+**Who:** S., freelance developer, solo
+**Monthly LLM spend:** About ₹2,400 to ₹2,500 for a Claude subscription in each month he has a project, plus API costs that depend on the project (amount not recorded). All paid by him.
 **Date and length:** 17 December 2026, 20-minute face-to-face conversation
 
-I spoke with S., a freelance developer who strongly prefers Claude because he trusts its capabilities and reliability. Whenever he gets a new project, he buys a one-month Claude subscription costing about ₹2,400–₹2,500. He considers it worthwhile because it saves time and helps him finish more work.
+S. strongly prefers Claude because he trusts its capabilities and reliability. Whenever he gets a new project he buys a one-month Claude subscription for about ₹2,400 to ₹2,500, because it saves him time. He says Claude handles several tasks, including database connectivity, and that sites built with it often look better. When he builds client projects he pays the API costs himself, not the client, so both the subscription and the API usage come straight out of his project income.
 
-He explained that Claude can handle several development tasks, including database connectivity, which makes his workflow easier. He also feels that websites built with Claude often look more attractive than those made with other tools.
+**Quotes:**
 
-I also asked who pays the API costs when he builds client projects. He said he pays them himself, not the client or another company. So both the subscription and the API usage directly affect his freelance project costs.
+> "I usually choose an LLM based on the project requirements, output quality, and available budget."
+>
+> "My biggest concern is the unpredictable cost of API usage, as frequent requests can quickly increase expenses, especially when working on projects with limited budgets."
 
-**What he told me (paraphrased, confirmed by him; not word-for-word):**
+**Most surprising thing:** He pays for both his AI subscription and the API usage in client projects out of his own pocket, because he believes the productivity gain justifies the expense.
 
-- He buys Claude's monthly subscription whenever he gets a project.
-- Claude handles multiple tasks, including database connectivity.
-- He pays the API expenses for his client projects himself.
-
-**Most surprising thing:** He personally pays for both his AI subscription and the API usage in client projects because he believes the productivity gain justifies the expense.
 **What it changed in my product:** I added a line on the home page saying the tool compares API pricing and does not cover chat subscriptions such as Claude Pro. (commit: "feat: clarify API-only scope on home page")
----
 
 ## Ideas from these conversations that I have not built
 
@@ -72,5 +62,3 @@ These are possible next steps. None of them is in the product today.
 
 - A model reliability comparison for coding tasks (from A.). It would need trustworthy benchmark data first.
 - A freelancer view that adds subscription and per-project API costs together (from S.).
-- "I usually choose an LLM based on the project requirements, output quality, and available budget."
-- "My biggest concern is the unpredictable cost of API usage, as frequent requests can quickly increase expenses, especially when working on projects with limited budgets."

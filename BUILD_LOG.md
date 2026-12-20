@@ -30,8 +30,15 @@
 **Tomorrow:** Add a FAQ to the home page, check the Groq price, and write the remaining documents.
 
 ## Day 5 — 2026-12-19
-**Hours worked:** 2
+**Hours worked:** 2.5
 **Shipped today:** Added a FAQ and clearly labelled mock social proof to the home page. Found that the Groq pricing page had no prices, used Groq's own launch post for Llama 4 Maverick, and removed two Llama models I could not source. Added direct quotes to the customer conversations. Re-read the brief and found that several documents did not follow the required formats, so I rewrote RETRO, GTM, UNIT_ECONOMICS, METRICS and PRICING_SOURCES. Made the server mark a guessed model as "inferred".
 **Learned:** Read the exact format of every deliverable before writing it.
 **Stuck on:** Groq now has only one model, not flagship, mid-tier and smallest, because I could not source prices for the other two. I chose a smaller honest list over unsourced prices.
 **Tomorrow:** Spot-check the prices on the official pages, record the demo video, and finish the last documents.
+
+## Day 6 — 2026-12-20
+**Hours worked:** 2
+**Shipped today:** Spot-checked prices on the official pages myself and found that OpenAI had changed to GPT-6.x, so the OpenAI prices and tests were rewritten. Google prices matched. Fixed the layout of the customer conversations and the build log format. Finished RETRO and the known limitations in the README, and prepared the final submission.
+**Learned:** A price list goes stale within days, so the date next to each price matters more than the price.
+**Stuck on:** I could not confirm the Batch discount for three of the four new OpenAI models, so it is marked as an assumption in the README.
+**Tomorrow:** Final check of the live site and the repo, then submit.
