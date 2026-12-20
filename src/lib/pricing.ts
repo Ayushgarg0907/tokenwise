@@ -28,9 +28,12 @@ const DEEPSEEK = "https://api-docs.deepseek.com/quick_start/pricing";
 const GROQ = "https://groq.com/llama-4-now-live-on-groq-build-fast-at-the-lowest-cost-without-compromise/";
 
 export const MODELS: Model[] = [
-  { id: "gpt-5.6-sol", provider: "OpenAI", name: "GPT-5.6 Sol", tier: 3, inPrice: 5, outPrice: 30, cacheRead: 0.5, cacheWrite: null, batchDiscount: 0.5, sourceUrl: OPENAI },
-  { id: "gpt-5.6-terra", provider: "OpenAI", name: "GPT-5.6 Terra", tier: 2, inPrice: 2, outPrice: 12, cacheRead: 0.2, cacheWrite: null, batchDiscount: 0.5, sourceUrl: OPENAI },
-  { id: "gpt-5.6-luna", provider: "OpenAI", name: "GPT-5.6 Luna", tier: 1, inPrice: 0.2, outPrice: 1.2, cacheRead: 0.02, cacheWrite: null, batchDiscount: 0.5, sourceUrl: OPENAI },
+  // OpenAI, standard speed, short context (up to 272K input tokens). Batch: the page shows Astra Batch input at half of Standard; the same 50% is assumed for the other three (check the Batch/Flex tab).
+  // The page also lists paid 30-minute and 12-hour cache-write rates; they are not modelled (cacheWrite null).
+  { id: "gpt-6.3-astra", provider: "OpenAI", name: "GPT-6.3 Astra", tier: 3, inPrice: 8, outPrice: 40, cacheRead: 0.4, cacheWrite: null, batchDiscount: 0.5, sourceUrl: OPENAI },
+  { id: "gpt-6.2-sol", provider: "OpenAI", name: "GPT-6.2 Sol", tier: 2, inPrice: 2, outPrice: 10, cacheRead: 0.1, cacheWrite: null, batchDiscount: 0.5, sourceUrl: OPENAI },
+  { id: "gpt-6.1-terra", provider: "OpenAI", name: "GPT-6.1 Terra", tier: 2, inPrice: 1, outPrice: 5, cacheRead: 0.05, cacheWrite: null, batchDiscount: 0.5, sourceUrl: OPENAI },
+  { id: "gpt-6-luna", provider: "OpenAI", name: "GPT-6 Luna", tier: 1, inPrice: 0.1, outPrice: 0.5, cacheRead: 0.01, cacheWrite: null, batchDiscount: 0.5, sourceUrl: OPENAI },
 
   { id: "claude-fable-5-2", provider: "Anthropic", name: "Claude Fable 5.2", tier: 3, inPrice: 8, outPrice: 40, cacheRead: 0.2, cacheWrite: 10, batchDiscount: 0.5, sourceUrl: ANTHROPIC },
   { id: "claude-opus-5-5", provider: "Anthropic", name: "Claude Opus 5.5", tier: 3, inPrice: 4, outPrice: 20, cacheRead: 0.2, cacheWrite: 5, batchDiscount: 0.5, sourceUrl: ANTHROPIC },
@@ -56,7 +59,7 @@ export const MODELS: Model[] = [
   { id: "llama-4-maverick", provider: "Groq (Llama)", name: "Llama 4 Maverick (Groq)", tier: 2, inPrice: 0.5, outPrice: 0.77, cacheRead: null, cacheWrite: null, batchDiscount: 0, sourceUrl: GROQ },
 ];
 
-export const DEFAULT_MODEL_ID = "gpt-5.6-terra";
+export const DEFAULT_MODEL_ID = "gpt-6.1-terra";
 
 export function findModel(id: string): Model | undefined {
   return MODELS.find((m) => m.id === id);

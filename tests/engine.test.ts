@@ -18,9 +18,9 @@ const base: Line = {
 
 describe("cost engine", () => {
   it("computes current monthly cost from per-token prices", () => {
-    const line: Line = { ...base, modelId: "gpt-5.6-sol", prefixShare: 0, batchShare: 0 };
-    // 100k * (3000*5 + 500*30) / 1e6 = 100k * 30000 / 1e6 = 3000
-    expect(analyseLine(line).current).toBeCloseTo(3000, 6);
+    const line: Line = { ...base, modelId: "gpt-6.3-astra", prefixShare: 0, batchShare: 0 };
+    // 100k * (3000*8 + 500*40) / 1e6 = 100k * 44000 / 1e6 = 4400
+    expect(analyseLine(line).current).toBeCloseTo(4400, 6);
   });
 
   it("lever savings add up exactly to total savings (nothing counted twice)", () => {
@@ -73,7 +73,7 @@ describe("cost engine", () => {
   });
 
   it("reports an honest low verdict for tiny workloads", () => {
-    const tiny = analyse([{ ...base, modelId: "gpt-5.6-luna", requestsPerMonth: 1000, quality: "cheapest" }]);
+    const tiny = analyse([{ ...base, modelId: "gpt-6-luna", requestsPerMonth: 1000, quality: "cheapest" }]);
     expect(tiny.verdict).toBe("low");
     expect(tiny.monthlySavings).toBeLessThan(50);
   });

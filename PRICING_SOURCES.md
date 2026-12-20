@@ -2,15 +2,17 @@
 
 All prices are USD per 1M tokens, list price. Format: model, price, official URL, date checked.
 
-**How these were checked:** each official page was fetched and read by an AI assistant on the date shown. The owner has to open the links and spot-check them. Spot-check done by me on [DATE], for [which models]. Fill this line in before submitting.
+**How these were checked:** each official page was fetched and read by an AI assistant on the date shown. The owner has to open the links and spot-check them. Spot-check done by me on [DATE], for [which models]. Fill this line in before submitting. (OpenAI was already checked on 2026-12-20 and found changed; see the OpenAI section.)
 
 ## OpenAI
-- gpt-5.6-sol: input $5.00 / output $30.00 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-17
-- gpt-5.6-terra: input $2.00 / output $12.00 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-17
-- gpt-5.6-luna: input $0.20 / output $1.20 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-17
-- Prompt caching (cached input): sol $0.50, terra $0.20, luna $0.02 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-17
-- Batch API: about 50% off standard — https://developers.openai.com/api/docs/pricing — checked 2026-12-17
-- Standard tier, under 272K input tokens. Older GPT-5, GPT-5 mini and GPT-5 nano were not on the page and were removed.
+- gpt-6.3-astra: input $8.00 / output $40.00 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-20
+- gpt-6.2-sol: input $2.00 / output $10.00 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-20
+- gpt-6.1-terra: input $1.00 / output $5.00 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-20
+- gpt-6-luna: input $0.10 / output $0.50 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-20
+- Prompt caching (cached input): astra $0.40, sol $0.10, terra $0.05, luna $0.01 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-20
+- Batch: the page's Batch/Flex table shows Astra input at $4.00, half of Standard. The 50% discount is assumed for the other three, because I did not read their Batch/Flex rows. — https://developers.openai.com/api/docs/pricing — checked 2026-12-20
+- Standard speed, short context (up to 272,000 input tokens). The page also lists paid 30-minute and 12-hour cache-write rates; these are not modelled, so caching savings can be slightly overstated for OpenAI.
+- **History:** on 2026-12-17 this file listed gpt-5.6-sol, terra and luna ($5/$30, $2/$12, $0.20/$1.20). On 2026-12-20 my own spot-check of the page showed a different lineup (GPT-6.x), so the OpenAI rows and the tests were rewritten.
 
 ## Anthropic
 - claude-fable-5-2: input $8 / output $40 per 1M tokens — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-17
