@@ -3,7 +3,7 @@
 Tokenwise is a free web app for engineers and founders who pay for LLM APIs. Describe your workload in plain English or fill in a form, and get an instant cost breakdown, cheaper model options, the pricing levers you are missing (caching, batch, routing) and your potential monthly and annual savings. Every report gets a shareable public URL with a social preview image.
 
 **Live demo:** https://tokenwise-drab.vercel.app  
-**Demo video:** _add link here_
+**Demo video:** https://youtu.be/nfjjs25GPac
 
 ## Screenshots
 
@@ -74,3 +74,4 @@ Without any keys the app still works: the manual form and the cost engine need n
 ## Docs
 
 See `ARCHITECTURE.md`, `PRICING_SOURCES.md`, `MODEL_TIERS.md`, `PROMPTS.md`, `TESTS.md`.
+
