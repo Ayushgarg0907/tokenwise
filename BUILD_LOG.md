@@ -7,32 +7,31 @@
              for the first time on this project. CI on GitHub Actions runs lint, type-check and tests on every push.
 **Stuck on:** Running npm install in the wrong folder.
 **Tomorrow:** Verify prices against official pages, get API keys, start customer conversations.
-## Day 2 – 2026-12-16
 
-Hours: [1]
+## Day 2 — 2026-12-16
+**Hours worked:** 1
+**Shipped today:** No code. I messaged friends who use LLMs in their work and talked to them about how they choose models and what the cost feels like.
+**Learned:** People pick a model by how hard the task is, and what bothers them most is paying for a big model when a cheaper one might do.
+**Stuck on:** Finding people who pay for an LLM API themselves. One friend only uses a consumer chat app, so I left him out of the notes.
+**Tomorrow:** Write up the conversations, change the product where they point to a problem, and check prices.
 
-- Messaged friends who use LLMs in their work and asked for a short conversation about how they use and pay for them.
-- Talked to them (calls and messages) and collected their feedback on how they choose models and what they spend.
-- Kept my notes from each conversation so I could write them up properly the next day.
-- One conversation was with a student who only uses a consumer chat app, so I left it out of the customer notes because he does not pay for an API.
-## Day 3 – 2026-12-17
+## Day 3 — 2026-12-17
+**Hours worked:** 2
+**Shipped today:** Wrote three conversations into CUSTOMER_CONVERSATIONS.md. Made three product changes: a quality warning for code generation, a plain-words note on "routing", and an "API pricing only" line on the home page. Replaced outdated model names and prices with ones from the official pages.
+**Learned:** Prices and model names change fast. My first price list had models that no longer existed, so every price now has a source and a date.
+**Stuck on:** The first model list was out of date and the tests and tiers had to be rewritten around the new models.
+**Tomorrow:** Deploy to Vercel, get the AI intake working on a free provider, and test the lead form end to end.
 
-Hours: [2 ]
+## Day 4 — 2026-12-18
+**Hours worked:** 2.5
+**Shipped today:** Deployed to Vercel. Switched the AI intake to Gemini's free tier. Fixed lead saving (Supabase permission error). Fixed the share image text. Rotated the keys that appeared in a screenshot. Ran Lighthouse on mobile (home 100 / 100 / 96, report 100 / 96 / 96). Added screenshots to the README and removed a stray file, including from git history.
+**Learned:** Log the real upstream error, do not guess. Resend's free tier without a verified domain only emails the account owner.
+**Stuck on:** The Anthropic key had no credit, Supabase returned "permission denied for table leads", and the share image crashed on my Windows machine (it works on Vercel).
+**Tomorrow:** Add a FAQ to the home page, check the Groq price, and write the remaining documents.
 
--  - Wrote up three of the conversations in CUSTOMER_CONVERSATIONS.md (initials only, with permission).
-- Replaced outdated model names and prices with current ones from the official pricing pages (PRICING_SOURCES.md, MODEL_TIERS.md, tests).
-- Fixed commit names in CUSTOMER_CONVERSATIONS.md so they match the real git history.
-
-## Day 4 – 2026-12-18
-
-Hours: [2.5]
-
-- Switched the plain-English intake to Gemini's free tier because the Anthropic account had no credit.
-- Lead saving failed with a Supabase "permission denied" error. I added logging, found the cause, granted access to the service role, and added the grant to supabase/schema.sql.
-- Deployed to Vercel: https://tokenwise-drab.vercel.app
-- Tested the live site: intake, report, saving an email and the confirmation email.
-- The share image text wrapped and overlapped on "Already efficient". Fixed so long headlines stay on one line.
-- Rotated the Resend, Supabase and Anthropic keys after they showed up in a screenshot.
-- Lighthouse (mobile): home 100 / 100 / 96, report 100 / 96 / 96 (performance / accessibility / best practices).
-- Added the live URL, screenshots and a "known limitations" section to the README.
-- Removed a stray notes file from the repo, including its history, so a private person's name is not public.
+## Day 5 — 2026-12-19
+**Hours worked:** 2
+**Shipped today:** Added a FAQ and clearly labelled mock social proof to the home page. Found that the Groq pricing page had no prices, used Groq's own launch post for Llama 4 Maverick, and removed two Llama models I could not source. Added direct quotes to the customer conversations. Re-read the brief and found that several documents did not follow the required formats, so I rewrote RETRO, GTM, UNIT_ECONOMICS, METRICS and PRICING_SOURCES. Made the server mark a guessed model as "inferred".
+**Learned:** Read the exact format of every deliverable before writing it.
+**Stuck on:** Groq now has only one model, not flagship, mid-tier and smallest, because I could not source prices for the other two. I chose a smaller honest list over unsourced prices.
+**Tomorrow:** Spot-check the prices on the official pages, record the demo video, and finish the last documents.
